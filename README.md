@@ -76,8 +76,7 @@
 ## Connect
 
 [![Email](https://img.shields.io/badge/Email-6EE7F7?style=for-the-badge&logo=gmail&logoColor=black)](mailto:tanishbhattaai@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-6EE7F7?style=for-the-badge&logo=linkedin&logoColor=black)](https://www.linkedin.com/in/tanishbhatta/)
-[![X](https://img.shields.io/badge/X-6EE7F7?style=for-the-badge&logo=x&logoColor=black)](https://x.com/TanishBhatta)
+
 
 ## Fun fact
 
