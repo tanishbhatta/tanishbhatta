@@ -22,6 +22,19 @@ export const ROUTE = [
   { repo: 'bato-khulla', label: 'Bato Khulla', flag: 'blue' },
 ];
 
-// Repos that should never show up in the "working on" list.
-export const HIDE_FROM_NOW = [USER, 'swarnik-ppt', 'swarnik-download'];
-export const NOW_COUNT = 4;
+// The staircase. Move `now: true` when you move up a step.
+export const FOCUS = [
+  { name: 'C++ foundations', note: 'From books and documentation' },
+  { name: 'Data structures and algorithms', short: 'DSA', note: 'Practised on LeetCode', now: true },
+  { name: 'Backend engineering', short: 'Backend', note: 'APIs, databases and auth' },
+  { name: 'Embedded and robotics', short: 'Robotics', note: 'Where this is heading' },
+];
+
+// Words on the globe, up to 21.
+export const TOOLS = [
+  'Git', 'Linux', 'Vercel',
+  'HTML', 'CSS', 'REST APIs', 'GitHub', 'Leaflet',
+  'C++', 'Python', 'JavaScript', 'Node.js', 'DSA',
+  'Supabase', 'SQL', 'VS Code', 'C', 'STL',
+  'TMDB API', 'Auth', 'OOP',
+];

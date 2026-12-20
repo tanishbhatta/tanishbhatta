@@ -27,8 +27,8 @@ export function hero({ days, theme, narrow }) {
   const c = THEMES[theme];
   const W = narrow ? 420 : 840;
   const H = narrow ? 470 : 440;
-  const titleBox = narrow ? { right: W, bottom: 172 } : { right: 470, bottom: 178 };
-  const topLimit = narrow ? 200 : 62;
+  const titleBox = narrow ? { right: W, bottom: 148 } : { right: 470, bottom: 152 };
+  const topLimit = narrow ? 182 : 62;
 
   // --- calendar grid -----------------------------------------------------
   const weekday = (d) => new Date(d).getUTCDay();
@@ -211,7 +211,7 @@ export function hero({ days, theme, narrow }) {
   const size = narrow ? 64 : 88;
   const left = narrow ? 24 : 36;
   const css =
-    fontCss('display', 'text', 'strong', 'nepali') +
+    fontCss('display', 'text', 'strong') +
     `.t path{fill:currentColor;stroke:currentColor;stroke-width:.7;stroke-linejoin:round}
 .rise{animation:rise 1.5s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{transform:scaleY(.3)}}
 .sway{animation:sway 16s ease-in-out infinite alternate}@keyframes sway{from{transform:translateX(calc(var(--a)*-1))}to{transform:translateX(var(--a))}}
@@ -226,8 +226,7 @@ export function hero({ days, theme, narrow }) {
 <radialGradient id="m"><stop stop-color="${c.mist}" stop-opacity=".55"/><stop offset="1" stop-color="${c.mist}" stop-opacity="0"/></radialGradient></defs>
 <g clip-path="url(#f)"><rect width="${W}" height="${H}" fill="url(#s)"/>${sky}
 <text class="display" x="${left}" y="${narrow ? 78 : 104}" font-size="${size}" letter-spacing="-1" fill="${c.ink}">Tanish Bhatta</text>
-<text class="text" x="${left + 3}" y="${narrow ? 108 : 136}" font-size="${narrow ? 17 : 20}" fill="${c.ink}">Student developer, learning C++ the slow way</text>
-<text class="nepali" x="${left + 3}" y="${narrow ? 134 : 164}" font-size="${narrow ? 16 : 18}" fill="${c.ink}">काठमाडौं, नेपाल</text>
+<text class="text" x="${left + 3}" y="${narrow ? 108 : 136}" font-size="${narrow ? 17 : 20}" fill="${c.ink}">Software developer, C++ and backend</text>
 <g class="t">${terrain}</g>
 <rect y="${H - 70}" width="${W}" height="70" fill="url(#g)"/>${months}
 <g class="sway" style="--a:${sway(0)}px"><g class="late">${flags}${labels}</g></g></g>`;
@@ -235,6 +234,6 @@ export function hero({ days, theme, narrow }) {
   const total = cells.reduce((s, d) => s + d.count, 0);
   return svg({
     w: W, h: H, css, body,
-    title: `Tanish Bhatta, student developer in Kathmandu, Nepal. A mountain range drawn from ${total} GitHub contributions between ${shortDate(cells[0].date)} and ${shortDate(cells.at(-1).date)}; each peak is one day.`,
+    title: `Tanish Bhatta, software developer, C++ and backend. A mountain range drawn from ${total} GitHub contributions between ${shortDate(cells[0].date)} and ${shortDate(cells.at(-1).date)}; each peak is one day.`,
   });
 }

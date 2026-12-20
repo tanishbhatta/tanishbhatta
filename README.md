@@ -2,23 +2,28 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/hero-dark-narrow.svg">
   <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/hero-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img width="100%" src="assets/hero-light.svg" alt="Tanish Bhatta, student developer in Kathmandu, Nepal. Behind the name, a mountain range drawn from my GitHub contributions.">
+  <img width="100%" src="assets/hero-light.svg" alt="Tanish Bhatta, software developer, C++ and backend. Behind the name, a mountain range drawn from my GitHub contributions.">
 </picture>
 
-<sub>Those mountains are my commit history. Each peak is one day, and taller means more contributions. They redraw every morning, and it's night or day depending on your GitHub theme.</sub>
+<p align="center">Those mountains are my commit history.</p>
 
-I'm a student in Kathmandu, working toward backend engineering. I learn C++ from books and documentation instead of video tutorials, practise data structures and algorithms on LeetCode, and build web apps for problems close to home. Embedded programming and robotics come next.
+I build web apps for problems close to home, and I'm working toward backend engineering. I learn C++ from books and documentation instead of video tutorials, because I want to know why things work.
 
 I also founded Naulo Pusta Foundation, a youth-led NGO working on digital literacy and education for underprivileged students in Nepal.
 
 ### What I'm working on
 
-<!-- now:start -->
-- **[LeetCode-Solutions](https://github.com/tanishbhatta/LeetCode-Solutions)**, 20 Dec: [feat: 0015 3Sum, sorted + two pointers with duplicate skipping](https://github.com/tanishbhatta/LeetCode-Solutions/commit/b731e4bd5e24e05e87457c75f76d5ee52fa76003)
-- **[cpp](https://github.com/tanishbhatta/cpp)**, 20 Dec: [TP-2 three\_sum: sort + fixed i + two-pointers solved in TC O(n^2). code complet…](https://github.com/tanishbhatta/cpp/commit/7f5deb2a5b0c3772cd69d3da41e388025fd75a1c)
-- **[bato-khulla](https://github.com/tanishbhatta/bato-khulla)**, 13 Dec: [readme: solution section and credits](https://github.com/tanishbhatta/bato-khulla/commit/2a441e1670d455b445b5eaa3d6fa94ebc38aa09d)
-- **[Python](https://github.com/tanishbhatta/Python)**, 25 Nov: [feat(basics revision): added few basic level programs for the logic building set](https://github.com/tanishbhatta/Python/commit/a6983f27eead4e222c3fb5e7e5f3e4555c317b9d)
-<!-- now:end -->
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/stairs-narrow.svg">
+  <img width="100%" src="assets/stairs.svg" alt="Four steps: C++ foundations, data structures and algorithms (where I am now), backend engineering, then embedded and robotics.">
+</picture>
+
+### My longest streak
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/streak-narrow.svg">
+  <img width="100%" src="assets/streak.svg" alt="A rotating ring with one column for every day of my longest GitHub streak, and the length of the streak in the middle.">
+</picture>
 
 ### Things I've built
 
@@ -47,10 +52,13 @@ Two of these are live: [FilmBuddy](https://filmbuddy-mu.vercel.app) and the [Nau
   <img width="100%" src="assets/route-light.svg" alt="Running total of my GitHub contributions since April 2026, with a flag on the day each project began.">
 </picture>
 
-I work mostly in C++, Python and JavaScript, with Node.js and Supabase on the backend and Vercel for deployment.
+### How I work
+
+<p align="center">
+  <img width="410" src="assets/tools.svg" alt="What I work with: C++, Python, JavaScript, Node.js, Supabase, SQL, HTML, CSS, Git, Linux, Vercel and more.">
+  <img width="410" src="assets/hours.svg" alt="The hours of the day I commit code, drawn as a city skyline.">
+</p>
 
 ### Say hello
 
 [Email](mailto:tanishbhattaai@gmail.com), [LeetCode](https://leetcode.com/tanishbhatta/) or [X](https://x.com/TanishBhatta).
-
-<sub>No widgets here. Every image is drawn by [a small script in this repo](scripts).</sub>

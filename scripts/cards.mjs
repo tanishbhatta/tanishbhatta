@@ -36,7 +36,7 @@ export function batoKhulla(narrow) {
   const x = narrow ? 24 : 36;
   const lines = narrow
     ? ['Reads landslide posts in Nepali or English', 'and tells travellers: go, wait, or reroute.']
-    : ['Reads landslide posts in Nepali, English', 'or a mix, and tells travellers in one tap:', 'go, wait, or take another road.', '', 'Still opens when the signal drops.', 'Built by a team of four students.'];
+    : ['Reads landslide posts in Nepali, English', 'or a mix, and tells travellers in one tap:', 'go, wait, or take another road.', '', 'Still opens when the signal drops.', 'Built by a team of four.'];
   const text = `<text class="display" x="${x}" y="${narrow ? 54 : 82}" font-size="${narrow ? 40 : 54}" fill="#fff">Bato Khulla?</text>` +
     lines.map((l, i) => `<text class="text" x="${x + 1}" y="${(narrow ? 82 : 118) + i * (narrow ? 21 : 24)}" font-size="${narrow ? 17 : 19}" fill="#fff">${l}</text>`).join('');
   return svg({

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 const font = (name) =>
   readFileSync(new URL(`./fonts/${name}.woff2`, import.meta.url)).toString('base64');
-const FACES = { display: 800, text: 500, strong: 700, nepali: 600 };
+const FACES = { display: 800, text: 500, strong: 700 };
 
 // READMEs cannot load web fonts, so each image carries the small subsets it needs.
 export const fontCss = (...names) =>

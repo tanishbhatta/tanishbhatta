@@ -1,13 +1,12 @@
-// Redraws every image in assets/ and the live list in README.md.
+// Redraws every image in assets/.
 //   node scripts/build.mjs                 fetch fresh data
 //   node scripts/build.mjs --cache d.json  reuse d.json if it exists, else create it
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { USER } from './config.mjs';
 import { loadData } from './data.mjs';
-import { shortDate } from './svg.mjs';
 import { hero } from './hero.mjs';
 import { route } from './route.mjs';
 import { batoKhulla, leetcode, pong, portal, filmBuddy } from './cards.mjs';
+import { streak, stairs, globe, skyline } from './scenes.mjs';
 
 const root = new URL('../', import.meta.url);
 const cache = process.argv.includes('--cache') && process.argv[process.argv.indexOf('--cache') + 1];
@@ -21,6 +20,12 @@ const images = {
   'card-pong': pong(),
   'card-portal': portal(),
   'card-filmbuddy': filmBuddy(),
+  streak: streak(data),
+  'streak-narrow': streak({ ...data, narrow: true }),
+  stairs: stairs(false),
+  'stairs-narrow': stairs(true),
+  tools: globe(),
+  hours: skyline(data.hours),
 };
 for (const theme of ['dark', 'light'])
   for (const narrow of [false, true]) {
@@ -29,19 +34,7 @@ for (const theme of ['dark', 'light'])
     images[`route-${suffix}`] = route({ ...data, theme, narrow });
   }
 
-const plain = (s) => {
-  const short = s.length > 80 ? `${s.slice(0, 79).trimEnd()}…` : s;
-  return short.replace(/[\\`*_{}[\]<>#|~@]/g, (ch) => (ch === '@' ? '@\u200b' : `\\${ch}`));
-};
-const list = data.now
-  .map((c) => `- **[${c.repo}](https://github.com/${USER}/${c.repo})**, ${shortDate(c.date)}: [${plain(c.message)}](${c.url})`)
-  .join('\n');
-const readme = readFileSync(new URL('README.md', root), 'utf8');
-const marker = /(<!-- now:start -->)[\s\S]*?(<!-- now:end -->)/;
-if (!marker.test(readme)) throw new Error('README.md has lost its now:start / now:end markers');
-
 // Write only once everything above has succeeded, so a failed run changes nothing.
 mkdirSync(new URL('assets/', root), { recursive: true });
 for (const [name, content] of Object.entries(images)) writeFileSync(new URL(`assets/${name}.svg`, root), content);
-writeFileSync(new URL('README.md', root), readme.replace(marker, (_, a, b) => `${a}\n${list}\n${b}`));
 for (const [name, content] of Object.entries(images)) console.log(name.padEnd(26), `${Math.round(content.length / 1024)} KB`);

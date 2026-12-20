@@ -1,4 +1,4 @@
-import { USER, JOINED, HIDE_FROM_NOW, NOW_COUNT } from './config.mjs';
+import { USER, JOINED } from './config.mjs';
 
 const token = process.env.GITHUB_TOKEN;
 const headers = {
@@ -71,6 +71,21 @@ async function calendar(today) {
   return [...days].sort(([a], [b]) => (a < b ? -1 : 1)).map(([date, count]) => ({ date, count }));
 }
 
+// How many of my recent commits fall in each hour of the day, Kathmandu time.
+async function commitHours(repos) {
+  const lists = await Promise.all(
+    repos
+      .filter((r) => !r.fork && !r.private && r.size > 0 && r.name !== USER)
+      .map((r) => api(`/repos/${USER}/${r.name}/commits?author=${USER}&per_page=100`)),
+  );
+  const hours = Array(24).fill(0);
+  for (const c of lists.flat()) {
+    const local = new Date(Date.parse(c.commit.author.date) + (5 * 60 + 45) * 60e3);
+    hours[local.getUTCHours()]++;
+  }
+  return hours;
+}
+
 export async function loadData() {
   const today = new Date().toISOString().slice(0, 10);
   const [days, repos, solutions] = await Promise.all([
@@ -78,25 +93,10 @@ export async function loadData() {
     api(`/users/${USER}/repos?per_page=100&sort=pushed`),
     api(`/repos/${USER}/LeetCode-Solutions/contents`),
   ]);
-  const active = repos
-    .filter((r) => !r.fork && !r.private && !HIDE_FROM_NOW.includes(r.name))
-    .sort((a, b) => (a.pushed_at < b.pushed_at ? 1 : -1))
-    .slice(0, NOW_COUNT);
-  const now = await Promise.all(
-    active.map(async (r) => {
-      const [c] = await api(`/repos/${USER}/${r.name}/commits?per_page=1`);
-      return {
-        repo: r.name,
-        message: c.commit.message.split('\n')[0],
-        url: c.html_url,
-        date: c.commit.author.date.slice(0, 10),
-      };
-    }),
-  );
   return {
     days,
     created: Object.fromEntries(repos.map((r) => [r.name, r.created_at.slice(0, 10)])),
     solved: solutions.filter((f) => f.type === 'dir' && /^\d{4}-/.test(f.name)).length,
-    now,
+    hours: await commitHours(repos),
   };
 }
